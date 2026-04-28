@@ -1,0 +1,107 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pitch: var(--pitch);
+  --color-pitch-dark: var(--pitch-dark);
+  --color-gold: var(--gold);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 0.5rem;
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --background: oklch(0.98 0.012 95);
+  --foreground: oklch(0.24 0.035 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.035 255);
+  --primary: oklch(0.69 0.18 82);
+  --primary-foreground: oklch(0.99 0.01 95);
+  --secondary: oklch(0.94 0.02 230);
+  --secondary-foreground: oklch(0.28 0.04 255);
+  --muted: oklch(0.95 0.015 230);
+  --muted-foreground: oklch(0.52 0.03 245);
+  --accent: oklch(0.7 0.19 30);
+  --accent-foreground: oklch(0.99 0.01 95);
+  --destructive: oklch(0.62 0.24 27);
+  --destructive-foreground: oklch(0.99 0.01 95);
+  --border: oklch(0.89 0.02 230);
+  --input: oklch(0.92 0.015 230);
+  --ring: oklch(0.69 0.18 82);
+  --pitch: oklch(0.83 0.12 145);
+  --pitch-dark: oklch(0.74 0.1 145);
+  --gold: oklch(0.69 0.18 82);
+}
+
+.dark {
+  --background: oklch(0.98 0.012 95);
+  --foreground: oklch(0.24 0.035 255);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .pitch-stripes {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--pitch) 0 60px,
+      var(--pitch-dark) 60px 120px
+    );
+  }
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--gold);
+    color: transparent;
+  }
+  .hero-panel {
+    background-color: color-mix(in oklab, var(--background) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
